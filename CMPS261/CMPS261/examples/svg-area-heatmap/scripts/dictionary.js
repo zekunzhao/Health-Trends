@@ -11,7 +11,8 @@ var translations = {
             "Abdomen": "abdomen",
             "Groin": "groin",
             "Leg":"leg",
-            "Foot": "foot"
+            "Foot": "foot",
+            "Back": "back"
 
         },
         "Head": [ 
@@ -135,6 +136,13 @@ var translations = {
             "Aching",
             "Swollen",
             "Numbness"
+        ],
+        "Back": [
+            "Back pain",
+            "Lumbar muscle strain",
+            "Stiffness",
+            "Muscle spasms",
+            "Numbness"
         ]
     },
     
@@ -151,6 +159,7 @@ var translations = {
         "Groin":"腹股沟",
         "Leg": "腿",
         "Foot": "脚丫子",
+        "Back": "背部",
         "头": [
             "头痛",
             "发热",
@@ -272,6 +281,13 @@ var translations = {
             "疼痛",
             "肿",
             "麻木",
+        ],
+        "背部": [
+            "背痛",
+            "腰肌劳损",
+            "僵硬",
+            "肌肉痉挛",
+            "麻木"
         ]
     },
     
@@ -288,6 +304,7 @@ var translations = {
         "Groin":"Ingle",
         "Leg": "Pierna",
         "Foot": "Pie",
+        "Back": "Espalda",
 
         "Cabeza": [
             "Dolor de cabeza",
@@ -410,6 +427,13 @@ var translations = {
             "Dolor",
             "Hinchado",
             "Entumecimiento"
+        ],
+        "Espalda": [
+            "Dolor de espalda",
+            "Distensión muscular lumbar",
+            "Rigidez",
+            "Espasmos musculares",
+            "Entumecimiento"
         ]
     },
     
@@ -426,6 +450,7 @@ var translations = {
         "Groin":"Aine",
         "Leg": "Jambe",
         "Foot": "Pied",
+        "Back": "Dos",
 
         "Tête": [
             "Mal de tête",
@@ -547,6 +572,13 @@ var translations = {
             "Rigidité",
             "Douloureux",
             "Gonflé",
+            "Engourdissement"
+        ],
+        "Dos": [
+            "Mal de dos",
+            "Foulure musculaire lombaire",
+            "Rigidité",
+            "Spasmes musculaires",
             "Engourdissement"
         ]
     }

@@ -33,7 +33,7 @@
 
     // Set echarts source code.
     var matchResult = location.href.match(/[?&]__ECDIST__=(webpack-req-ec|webpack-req-eclibec|webpackold-req-ec|webpackold-req-eclibec)(&|$)/);
-    var ecDistPath = 'dist/echarts';
+    var ecDistPath = 'svg-area-heatmap/scripts/echarts.min';
     if (matchResult) {
         ecDistPath = ({
             'webpack-req-ec': '../echarts-boilerplate/echarts-webpack/dist/webpack-req-ec',
@@ -53,7 +53,8 @@
                 'theme': 'theme',
                 'data': 'test/data',
                 'map': 'map',
-                'extension': 'dist/extension'
+                'extension': 'dist/extension',
+                'extension/dataTool': 'svg-area-heatmap/scripts/dataTool'
             }
             // urlArgs will prevent break point on init in debug tool.
             // urlArgs: '_v_=' + (+new Date())

@@ -5,27 +5,19 @@
     <title>SvgAreaHeatmap Plugin Example</title>
 <!--     <link rel="stylesheet" href="my.css"> -->
     <style>
-      body, html { transform:scale(.50);margin:0; padding:0; height:10%; font-family:Arial;}
-      #heatmapContainerWrapper { margin:0; padding:0;width:100%; height:100%; position:absolute; }
-      #heatmapContainer {  margin:0; padding:0;width:100%; height:100%;}
-      div { margin:0; padding:0;width:100%; height:100%; position:absolute; }
-/*      h1 { position:absolute; background:black; color:white; padding:10px; font-weight:200;}
-      #all-examples-info { position:absolute; background:white; font-size:16px; padding:20px; top:100px; width:350px; line-height:150%; border:1px solid rgba(0,0,0,.2);}*/
-/*      img { background:black; }*/
+      body, html { margin:0; padding:0; height:100%; font-family:Arial;}
+      #heatmapContainerWrapper { margin:0; padding:0; width:100%; height:100%; position:relative; display:flex; align-items:center; justify-content:center; }
+      #heatmapContainer { margin:0; padding:0; width:420px; height:747px; max-height:95vh; }
+      #heatmapContainer object { width:100%; height:100%; }
     </style>
   </head>
   <body>
     <div id="heatmapContainerWrapper">
       <div id="heatmapContainer">
-
     </div>    
     </div>
-<!--     <h1>Adding datapoints in real time with heatmap.js</h1>
-        <div id="all-examples-info">
-          <strong style="font-weight:bold;line-height:200%;font-size:18px;">Looking for more examples?</strong> <br />Check out the full <a href="http://www.patrick-wied.at/static/heatmapjs/examples.html?utm_source=gh_local" target="_blank">list of all heatmap.js examples</a> with more pointers &amp; inline documentation.
-        </div> -->
-    <script src="/Users/zekunzhao/venv/Git/heatmap.js-2.0.5/build/heatmap.js"></script>
-    <script src="/Users/zekunzhao/venv/Git/heatmap.js-2.0.5/plugins/svg-area-heatmap.js"></script>
+    <script src="../../build/heatmap.js"></script>
+    <script src="../../plugins/svg-area-heatmap.js"></script>
     <script>
       window.onload = function() {
         // create heatmap instance
@@ -36,13 +28,11 @@
         });
         window.heatmap = heatmap;
         window.randomize = function(){
-          var max = (Math.random()*100) >> 0;
+          var max = 100;
           var dataPoints = [];
           var dataKeys = ['hea','upp','ear','mou','thr','l_arm','r_arm','r_han','l_han','bac','che','abd','gro','l_leg','r_leg','r_foo','l_foo'];
           for (var i = 0; i < dataKeys.length; i++) {
-             dataPoints.push({ id: dataKeys[i], value: 100 - i^2 });
-
-            // dataPoints.push({ id: dataKeys[i], value: max - (Math.random() * max/2) >> 0 });
+            dataPoints.push({ id: dataKeys[i], value: Math.max(5, Math.round(100 - (i * i * 0.35))) });
           }
           heatmap.setData({
             max: max,

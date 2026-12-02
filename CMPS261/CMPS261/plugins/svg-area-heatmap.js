@@ -162,10 +162,15 @@
           this.renderQueue.push([key, value]);
         } else {
           var node = this.$('#' + key);
-          var color;
+          if (!node) {
+            return;
+          }
           var max = this.max;
           var min = this.min;
-          var colorIndex = (((value/(Math.abs(max-min)) * 255) >> 0) * 4);
+          var range = Math.abs(max - min);
+          var ratio = range > 0 ? (value - min) / range : 0;
+          ratio = Math.max(0, Math.min(1, ratio));
+          var colorIndex = ((ratio * 255) >> 0) * 4;
 
           var r = this._palette[colorIndex];
           var g = this._palette[colorIndex + 1];

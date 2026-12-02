@@ -8,25 +8,34 @@ function initialize(){
 }
 
 function clickOnTheBoxes(elementToSelect, drawToDom){
-    $(elementToSelect).attr('data','body-boxes.svg?'+new Date().getTime())
-        .on("load", function(event){
-        var a = document.getElementById("body-boxes");
-        var svgDoc = a.contentDocument;
-        var svgRoot  = svgDoc.documentElement;
-        
-        $(svgRoot).find('[data-target="body-part"]').on("click", function(event){
-            checkDictionary(event);
-            
-            $('[data-target=select]').change(function(event2){
+    var obj = document.getElementById("body-boxes");
+    if (!obj) return;
+
+    function bindSvgParts() {
+        var svgDoc = obj.contentDocument || (obj.getSVGDocument && obj.getSVGDocument());
+        if (!svgDoc || !svgDoc.documentElement) return;
+        var parts = svgDoc.documentElement.querySelectorAll('[data-target="body-part"]');
+        if (!parts.length) return;
+        for (var i = 0; i < parts.length; i++) {
+            parts[i].style.cursor = 'pointer';
+            parts[i].addEventListener('click', function(event) {
                 checkDictionary(event);
-            })
-        })
-   });
+                $('[data-target=select]').off('change.biolingual').on('change.biolingual', function() {
+                    checkDictionary(event);
+                });
+            });
+        }
+    }
+
+    obj.addEventListener('load', bindSvgParts);
+    obj.setAttribute('data', 'body-boxes.svg?' + new Date().getTime());
 }
 
 function checkDictionary(event){
     var bodyInfo = event["currentTarget"]["dataset"];
-    drawToDom(bodyInfo.bodyPart)
+    if (bodyInfo && bodyInfo.bodyPart && translations["english"][bodyInfo.bodyPart]) {
+        drawToDom(bodyInfo.bodyPart);
+    }
 }
 
 function drawToDom(text){
